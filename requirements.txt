@@ -1,0 +1,60 @@
+
+
+# ==========================================
+# AI DOCUMENT SUMMARIZATION PROJECT
+# Python 3.11.9
+# NVIDIA RTX 3050 Laptop GPU
+# ==========================================
+
+# Deep Learning - CUDA 12.6
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.6.0+cu126
+
+# NLP and Transformers
+transformers[sentencepiece]==4.49.0
+datasets==3.3.2
+accelerate
+tokenizers
+
+# NLP Evaluation
+rouge_score
+sacrebleu
+nltk
+
+# Data Processing
+numpy==1.26.4
+pandas
+tqdm
+PyYAML
+py7zr
+
+# Configuration Management
+python-box==6.0.2
+ensure==1.0.2
+
+# API Development
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+
+# PDF Processing
+PyMuPDF
+
+# Frontend
+streamlit
+
+# Experimentation
+notebook
+matplotlib
+
+# Testing
+pytest
+httpx
+
+# AWS Integration
+boto3
+mypy-boto3-s3
+
+# Project Installation
+-e .
