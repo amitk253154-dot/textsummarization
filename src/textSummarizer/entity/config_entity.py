@@ -13,3 +13,12 @@ class DataValidationConfig:
     dataset_path: Path
     STATUS_FILE: Path
     ALL_REQUIRED_FILES: list
+
+@dataclass(frozen=True)
+class DataTransformationConfig:
+    root_dir: Path
+    data_path: Path
+    tokenizer_name: str
+    max_input_length: int
+    max_target_length: int
+    batch_size: int
