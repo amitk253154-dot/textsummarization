@@ -4,3 +4,13 @@ data_ingestion:
   root_dir: artifacts/data_ingestion
   dataset_path: artifacts/samsum_dataset
   dataset_name: knkarthick/samsum
+data_validation:
+  root_dir: artifacts/data_validation
+  dataset_path: artifacts/samsum_dataset
+  STATUS_FILE: artifacts/data_validation/status.txt
+  ALL_REQUIRED_FILES: ["train", "test", "validation"]
+
+data_transformation:
+  root_dir: artifacts/data_transformation
+  data_path: artifacts/samsum_dataset
+  tokenizer_name: google/pegasus-cnn_dailymail
