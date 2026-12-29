@@ -5,6 +5,7 @@ from textSummarizer.utils.common import read_yaml, create_directories
 from textSummarizer.entity.config_entity import DataIngestionConfig
 from textSummarizer.entity.config_entity import DataValidationConfig
 from textSummarizer.entity.config_entity import DataTransformationConfig
+from textSummarizer.entity.config_entity import ModelTrainerConfig
 
 
 class ConfigurationManager:
@@ -49,17 +50,74 @@ class ConfigurationManager:
      return data_validation_config
     def get_data_transformation_config(self) -> DataTransformationConfig:
 
-     config = self.config.data_transformation
+      config = self.config.data_transformation
 
-     create_directories([config.root_dir])
+      create_directories([config.root_dir])
 
-     data_transformation_config = DataTransformationConfig(
+      data_transformation_config = DataTransformationConfig(
         root_dir=Path(config.root_dir),
         data_path=Path(config.data_path),
         tokenizer_name=config.tokenizer_name,
         max_input_length=self.params.max_input_length,
         max_target_length=self.params.max_target_length,
         batch_size=self.params.batch_size
+      )
+
+      return data_transformation_config
+    
+    
+    
+    def get_model_trainer_config(self):
+
+     config = self.config.model_trainer
+     params = self.params
+
+     create_directories([config.root_dir])
+
+     model_trainer_config = ModelTrainerConfig(
+
+        root_dir=Path(config.root_dir),
+
+        data_path=Path(config.data_path),
+
+        model_ckpt=config.model_ckpt,
+
+        num_train_epochs=params.num_train_epochs,
+
+        learning_rate=params.learning_rate,
+
+        weight_decay=params.weight_decay,
+
+        per_device_train_batch_size=params.per_device_train_batch_size,
+
+        per_device_eval_batch_size=params.per_device_eval_batch_size,
+
+        gradient_accumulation_steps=params.gradient_accumulation_steps,
+
+        fp16=params.fp16,
+
+        gradient_checkpointing=params.gradient_checkpointing,
+
+        evaluation_strategy=params.evaluation_strategy,
+
+        save_strategy=params.save_strategy,
+
+        save_total_limit=params.save_total_limit,
+
+        logging_steps=params.logging_steps,
+
+        warmup_steps=params.warmup_steps,
+
+        max_grad_norm=params.max_grad_norm,
+
+        lora_r=params.lora_r,
+
+        lora_alpha=params.lora_alpha,
+
+        lora_dropout=params.lora_dropout,
+
+        smoke_test=params.smoke_test
      )
 
-     return data_transformation_config
+     return model_trainer_config
+
